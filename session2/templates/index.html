@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Buildathon Guestbook</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #1a202c;
+        }
+
+        .nav-links a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .count {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4338ca;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 25px 0;
+        }
+
+        .message-card {
+            background-color: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .message-card strong {
+            color: #1e293b;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📖 Buildathon Guestbook</h1>
+        <p class="nav-links"><a href="/about">About</a> · <a href="/hello/Buildathon">Say hello</a></p>
+        <p class="count">There are <strong>{{ messages|length }}</strong> messages.</p>
+
+        <form action="/sign" method="post">
+            <input name="name" placeholder="Your name" required>
+            <textarea name="message" placeholder="Write something nice…" required></textarea>
+            <button type="submit">Sign the guestbook</button>
+        </form>
+
+        <hr>
+
+        <h2>Messages</h2>
+        {% for msg in messages %}
+        <div class="message-card">
+            <strong>{{ msg.name }}</strong>
+            <span>{{ msg.message }}</span>
+        </div>
+        {% else %}
+        <p class="count">No messages yet. Be the first to sign!</p>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
