@@ -1,3 +1,3 @@
-I am Aathila fathima
+I am Aathila Fathima
 Iam curently persuing B.Tech CSBS 
-My hobbie is drawing, finding new things  
+My hobbies are caligraphy and exploring new things  
